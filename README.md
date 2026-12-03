@@ -1,6 +1,6 @@
 <div align="center">
   <br />
-    <a href="#">
+    <a href="https://ariadnefeed.netlify.app">
       <img src="images/banner.png" alt="Ariadne banner">
     </a>
   <br />
