@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ariadne</title>
+  <meta name="description" content="A fashion feed that learns your taste as you save, built on a recommender trained on 31.8 million H&M purchases.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M7 23c4-9 8 1 11-6s5-7 7-9' fill='none' stroke='%23b8862b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo">Ariadne<i aria-hidden="true"></i></a>
+    <a href="browse.html">Browse</a>
+    <a href="taste.html">Your taste&nbsp;<span id="nav-count"></span></a>
+    <a href="about.html">How it works</a>
+    <a href="https://github.com/thebugged/ariadne" class="code">GitHub</a>
+  </nav>
+
+  <header class="hero">
+    <img src="assets/hero.webp?v=3" alt="Neutral knitwear on a clothes rail beside dried pampas grass" width="4800" height="3600">
+    <div class="hero-copy">
+      <h1 class="display"><em>Follow the</em><strong>Thread</strong></h1>
+      <p>Ariadne is a clothing feed that learns what you like as you go. Every save pulls the feed toward your taste, and older saves fade so it keeps up when your style changes.</p>
+      <a class="btn solid" href="browse.html">Start browsing</a>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="display"><em>Currently</em><strong>Trending</strong></h2>
+      <div>
+        <p>The best sellers from the last week of H&amp;M data. This is what a new shopper sees before saving anything.</p>
+        <a class="btn" href="browse.html">See the feed</a>
+      </div>
+    </div>
+    <ul class="grid" id="trending" style="border:1px solid var(--line)"></ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="display"><em>How it</em><strong>Learns</strong></h2>
+      <p>Three things happen every time you save something.</p>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <img src="assets/shirt.webp?v=2" alt="A white shirt on a wooden hanger" loading="lazy" width="1000" height="1500">
+        <div><h3><span>1</span>You save an item</h3><p>It joins your taste, a blend of everything you've saved.</p></div>
+      </article>
+      <article class="step">
+        <img src="assets/coat.webp?v=2" alt="A camel coat hanging on a rail" loading="lazy" width="1400" height="933">
+        <div><h3><span>2</span>Old saves fade</h3><p>Each save loses half its weight every week, so recent taste leads.</p></div>
+      </article>
+      <article class="step">
+        <img src="assets/jackets.webp?v=2" alt="Jackets on a clothes rail" loading="lazy" width="1000" height="1500">
+        <div><h3><span>3</span>The feed re-ranks</h3><p>Items close to your taste move up, mixed with what's selling now.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2 class="display"><em>Browse by</em><strong>Department</strong></h2>
+      <p>Filter the feed to one department. It stays ranked by your taste.</p>
+    </div>
+    <div class="depts" id="depts"></div>
+  </section>
+
+  <section class="split">
+    <img src="assets/coat-model.webp?v=2" alt="A woman in sunglasses and a grey coat, in black and white" loading="lazy" width="1400" height="1120">
+    <div class="copy">
+      <h2 class="display"><em>Behind the</em><strong>Feed</strong></h2>
+      <p>The ranking comes from a two-tower model trained on two years of real purchases, then re-scored with a LightGBM ranker offline. In the browser, your taste is rebuilt on every save.</p>
+      <div class="stats">
+        <div><b>31.8M</b><span>purchases</span></div>
+        <div><b>1.36M</b><span>shoppers</span></div>
+        <div><b>3.8&times;</b><span>better than best sellers</span></div>
+      </div>
+      <p style="margin-top:28px"><a class="btn" href="about.html">How it works</a></p>
+    </div>
+  </section>
+  <footer class="footer">
+    <span>Ariadne. A fashion recommender trained on 31.8M H&amp;M purchases (Kaggle, 2018 to 2020).</span>
+    <span>Built by <a href="https://maikyau.dev">Israel Maikyau</a></span>
+  </footer>
+
+  <script type="module">
+    import { loadState, loadData, trending, img, DEPTS, $ } from "./common.js";
+    loadState();
+    await loadData();
+    $("trending").innerHTML = trending(4).map((it) => `
+      <li class="card"><a href="browse.html" style="text-decoration:none">
+        <div class="tile"><img src="${img(it.id)}" alt="${it.name}" loading="lazy" width="320" height="480"></div>
+        <div class="meta"><p class="name">${it.name}</p><p class="why">${it.colour} ${it.type.toLowerCase()}</p></div>
+      </a></li>`).join("");
+    $("depts").innerHTML = DEPTS.slice(1).map(([label, key]) => {
+      const top = trending(1, key)[0];
+      return `<a class="dept" href="browse.html?dept=${encodeURIComponent(key)}">
+        <div class="tile"><img src="${img(top.id)}" alt="" loading="lazy" width="320" height="480"></div>
+        <p>${label}<small>Browse</small></p></a>`;
+    }).join("");
+  </script>
+</body>
+</html>

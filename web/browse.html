@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Browse | Ariadne</title>
+  <meta name="description" content="A clothing feed ranked by your taste. Save items and watch it re-rank.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M7 23c4-9 8 1 11-6s5-7 7-9' fill='none' stroke='%23b8862b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo">Ariadne<i aria-hidden="true"></i></a>
+    <a href="browse.html" aria-current="page">Browse</a>
+    <a href="taste.html">Your taste&nbsp;<span id="nav-count"></span></a>
+    <a href="about.html">How it works</a>
+    <a href="https://github.com/thebugged/ariadne" class="code">GitHub</a>
+  </nav>
+
+  <div class="subbar">
+    <span class="crumbs"><a href="index.html">Home</a> &nbsp;/&nbsp; Browse</span>
+    <div class="tabs" id="tabs" role="group" aria-label="Department"></div>
+    <label class="start-as"><span>Start as</span><select id="persona"></select></label>
+  </div>
+  <div class="intro-bar">
+    <span id="status">Hover an item and press <strong>Save</strong>. The feed re-ranks around what you save.</span>
+    <a href="taste.html">Your taste</a>
+  </div>
+  <ul class="grid" id="grid"></ul>
+  <div id="more" aria-hidden="true"></div>
+  <footer class="footer">
+    <span>Ariadne. A fashion recommender trained on 31.8M H&amp;M purchases (Kaggle, 2018 to 2020).</span>
+    <span>Built by <a href="https://maikyau.dev">Israel Maikyau</a></span>
+  </footer>
+
+  <template id="card-t">
+    <li class="card">
+      <div class="tile"><img alt="" loading="lazy" width="320" height="480"><span class="tag">New for you</span><button type="button" class="save">Save</button></div>
+      <div class="meta"><p class="name"></p><p class="why"></p></div>
+    </li>
+  </template>
+  <script type="module" src="browse.js"></script>
+</body>
+</html>

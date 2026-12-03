@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your taste | Ariadne</title>
+  <meta name="description" content="What you've saved, and how much each save still counts.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M7 23c4-9 8 1 11-6s5-7 7-9' fill='none' stroke='%23b8862b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo">Ariadne<i aria-hidden="true"></i></a>
+    <a href="browse.html">Browse</a>
+    <a href="taste.html" aria-current="page">Your taste&nbsp;<span id="nav-count"></span></a>
+    <a href="about.html">How it works</a>
+    <a href="https://github.com/thebugged/ariadne" class="code">GitHub</a>
+  </nav>
+
+  <div class="taste-layout">
+    <main class="taste-main">
+      <header class="taste-head">
+        <h1 class="display"><em>Your</em><strong>Taste</strong></h1>
+        <p>Everything you've saved, newest first. The bar under each item is how much it still counts towards your feed. Skip ahead a week to watch older saves fade.</p>
+      </header>
+      <ul class="grid taste-grid" id="saved"></ul>
+      <p class="empty" id="empty" hidden>Nothing saved yet. <a href="browse.html">Go to Browse</a> and save a few things you like.</p>
+    </main>
+    <aside class="controls">
+      <div>
+        <h2>Time</h2>
+        <p>Move the clock forward to see your saves fade and the feed lean on what's selling.</p>
+        <div class="clock"><b id="clock">Today</b><button type="button" class="btn" id="skip">Skip ahead a week</button></div>
+      </div>
+      <div>
+        <h2>Tune the ranking</h2>
+        <label for="hl">Saves fade by half every <output id="hl-out"></output></label>
+        <input type="range" id="hl" min="0" max="5" step="1">
+        <label for="pw">What's selling counts <output id="pw-out"></output></label>
+        <input type="range" id="pw" min="0" max="4" step="1">
+      </div>
+      <div>
+        <h2>Start over</h2>
+        <p>Clear your saves, or go to Browse to start as one of five real H&amp;M customers.</p>
+        <p style="margin-top:12px"><button type="button" class="btn" id="clear">Clear saves</button></p>
+      </div>
+    </aside>
+  </div>
+  <footer class="footer">
+    <span>Ariadne. A fashion recommender trained on 31.8M H&amp;M purchases (Kaggle, 2018 to 2020).</span>
+    <span>Built by <a href="https://maikyau.dev">Israel Maikyau</a></span>
+  </footer>
+
+  <script type="module" src="taste.js"></script>
+</body>
+</html>

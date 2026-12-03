@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it works | Ariadne</title>
+  <meta name="description" content="How Ariadne ranks clothes: a two-tower retrieval model, a LightGBM ranker and recency-weighted taste.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M7 23c4-9 8 1 11-6s5-7 7-9' fill='none' stroke='%23b8862b' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="nav" aria-label="Main">
+    <a href="index.html" class="logo">Ariadne<i aria-hidden="true"></i></a>
+    <a href="browse.html">Browse</a>
+    <a href="taste.html">Your taste&nbsp;<span id="nav-count"></span></a>
+    <a href="about.html" aria-current="page">How it works</a>
+    <a href="https://github.com/thebugged/ariadne" class="code">GitHub</a>
+  </nav>
+
+  <section class="section">
+    <div class="section-head">
+      <h1 class="display"><em>How it</em><strong>Works</strong></h1>
+      <p>A short tour of the model behind the feed. The full analysis, with code, is in the <a href="https://github.com/thebugged/ariadne">notebook on GitHub</a>.</p>
+    </div>
+    <div class="prose">
+      <h2>The data</h2>
+      <p>Two years of H&amp;M purchases released for a Kaggle competition: 31.8 million transactions from 1.36 million customers across 105,000 products, with product details and photos. PySpark handles the full table; the demo uses about 1,200 of the best-selling products.</p>
+      <h2>What the data showed</h2>
+      <p>Popularity turns over fast: only about a third of one week's top 100 were in the top 100 a month earlier. And taste drifts: a customer's next purchase matches a product type from their last 30 days 35% of the time, against 24 to 30% for any older month. Both point the same way. Recent behaviour should count for more.</p>
+      <h2>Retrieval</h2>
+      <p>A two-tower model gives every product a 64-number vector built from its id and attributes (type, colour, pattern, department). Your taste is the average vector of what you've saved, with each save losing half its weight every week. A FAISS search finds the products closest to it among everything selling this week, blended with how well each one is selling.</p>
+      <h2>Ranking</h2>
+      <p>Offline, a LightGBM model re-orders those candidates using features built in PySpark: how recently a customer bought the same item, how their usual price compares, how fast an item is selling. This demo runs the retrieval step live in your browser; the ranker's results are in the table below.</p>
+      <table>
+        <thead><tr><th>Model, last week of data</th><th>MAP@12</th><th>Recall@12</th></tr></thead>
+        <tbody>
+          <tr><td>Best sellers from last week</td><td>0.0089</td><td>0.026</td></tr>
+          <tr><td>Two-tower retrieval</td><td>0.0147</td><td>0.038</td></tr>
+          <tr><td>Two-tower + LightGBM ranker</td><td>0.0337</td><td>0.066</td></tr>
+        </tbody>
+      </table>
+      <p style="color:var(--muted);font-size:13px">20,000 customers who bought in the final week and had bought before.</p>
+      <h2>Real-time updates</h2>
+      <p>Because your taste is just a weighted sum of item vectors, a new save updates it instantly: fade the stored total by the time since your last save, then add the new item. The notebook runs the same update as a Spark Structured Streaming job over a stream of purchase events.</p>
+    </div>
+  </section>
+  <footer class="footer">
+    <span>Ariadne. A fashion recommender trained on 31.8M H&amp;M purchases (Kaggle, 2018 to 2020).</span>
+    <span>Built by <a href="https://maikyau.dev">Israel Maikyau</a></span>
+  </footer>
+
+  <script type="module">
+    import { loadState, loadData } from "./common.js";
+    loadState();
+    loadData();
+  </script>
+</body>
+</html>
