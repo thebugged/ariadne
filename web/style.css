@@ -25,7 +25,7 @@ img { display: block; max-width: 100%; }
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: 200px repeat(3, 1fr) 140px;
+  grid-template-columns: 200px repeat(4, 1fr) 140px;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -249,7 +249,7 @@ td:not(:first-child), th:not(:first-child) { text-align: right; }
 tr:last-child td { font-weight: 600; }
 
 @media (max-width: 1000px) {
-  .nav { grid-template-columns: 1fr repeat(3, auto); }
+  .nav { grid-template-columns: 1fr repeat(4, auto); }
   .nav a { padding: 0 14px; }
   .nav a.code { display: none; }
   .grid, #trending { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -298,3 +298,18 @@ tr:last-child td { font-weight: 600; }
 }
 .to-top.show { opacity: 1; pointer-events: auto; transform: none; }
 .to-top:hover { background: var(--ink); color: var(--paper); }
+
+/* ---------- the sister-site link: an arrow and a note appear on hover ---------- */
+.nav a { white-space: nowrap; }
+.nav a.sister { position: relative; }
+.nav a.sister .lbl { display: inline-flex; align-items: center; gap: 6px; }
+.nav a.sister .arrow { width: 0; opacity: 0; transform: translate(-4px, 4px); transition: width .2s ease, opacity .2s ease, transform .2s ease; }
+.nav a.sister .next-door {
+  position: absolute; top: calc(100% + 1px); left: -1px; right: -1px; padding: 8px 10px;
+  background: var(--ink); color: var(--paper); font-size: 11px; letter-spacing: .02em; text-transform: none; text-align: center;
+  opacity: 0; transform: translateY(-4px); pointer-events: none; transition: opacity .2s ease, transform .2s ease;
+}
+.nav a.sister:hover .arrow, .nav a.sister:focus-visible .arrow { width: 11px; opacity: 1; transform: none; }
+.nav a.sister:hover .next-door, .nav a.sister:focus-visible .next-door { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .nav a.sister .arrow, .nav a.sister .next-door { transition: none; } }
+@media (max-width: 640px) { .nav a.sister { display: none; } }
